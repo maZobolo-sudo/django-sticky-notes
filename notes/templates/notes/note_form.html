@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{% if form.instance.pk %}Edit{% else %}New{% endif %} note | Sticky Notes{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'note_list' %}">← All notes</a>
+<section class="paper">
+    <h1>{% if form.instance.pk %}Edit note{% else %}New note{% endif %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button class="button primary" type="submit">Save note</button>
+            {% if form.instance.pk %}
+                <a href="{% url 'note_detail' form.instance.pk %}">Cancel</a>
+            {% else %}
+                <a href="{% url 'note_list' %}">Cancel</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+{% endblock %}

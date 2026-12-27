@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My notes</h1>
+<p class="muted">{{ notes|length }} note{{ notes|length|pluralize }}</p>
+<div class="note-grid">
+    {% for note in notes %}
+        <article class="note-card">
+            <h2><a href="{% url 'note_detail' note.pk %}">{{ note.title }}</a></h2>
+            <p>{{ note.content|truncatewords:35 }}</p>
+            <div class="note-footer">
+                <small>{{ note.updated_at|date:"d M Y" }}</small>
+                <a href="{% url 'note_update' note.pk %}">Edit</a>
+            </div>
+        </article>
+    {% empty %}
+        <p class="empty">No notes yet. Create your first note to get started.</p>
+    {% endfor %}
+</div>
+{% endblock %}
